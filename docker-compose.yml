@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    container_name: semantic-net-app
+    restart: unless-stopped
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_RUN_HOST=0.0.0.0
+      - FLASK_RUN_PORT=4300
+    volumes:
+      - /home/ubuntu/stacks/semantic-net-visualizer/projects:/app/projects
+    expose:
+      - "4300"
+    networks:
+      - web-gateway
+
+networks:
+  web-gateway:
+    external: true
